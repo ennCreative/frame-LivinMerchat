@@ -33,7 +33,7 @@ body::before {
   position: fixed; inset: 0; z-index: -1;
   background:
     linear-gradient(180deg, rgba(8, 7, 6, .62) 0%, rgba(8, 7, 6, .5) 45%, rgba(8, 7, 6, .75) 100%),
-    url("bg.jpeg") center / cover no-repeat;
+    url("bg.jpg") center / cover no-repeat;
 }
 
 h1, h2, h3, .brand-name { font-family: "Space Grotesk", "Inter", sans-serif; }
