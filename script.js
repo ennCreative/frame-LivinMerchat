@@ -1,6 +1,6 @@
 // ===== PENGATURAN FRAME =====
 // Ganti FRAME_SRC jika frame diganti. BOX = area kotak foto (dalam piksel gambar frame).
-const FRAME_SRC = 'frame.jpg';
+const FRAME_SRC = 'frame.jpeg';
 const BOX = { x: 157, y: 394, w: 1436, h: 2028 };
 const DOWNLOAD_NAME = 'enncreative-frame';
 // ============================
