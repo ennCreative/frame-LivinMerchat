@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frame Foto QRIS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Frame Foto QRIS</h1>
+    <p>Unggah foto, atur posisinya di dalam frame, lalu unduh hasilnya.</p>
+  </header>
+
+  <main>
+    <section class="preview">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="canvas"></canvas>
+        <div class="empty-hint" id="emptyHint">
+          <span>Belum ada foto</span>
+          <small>Tekan "Pilih Foto" atau seret foto ke sini</small>
+        </div>
+      </div>
+      <p class="tip">Geser foto untuk memindahkan · Scroll / cubit (pinch) untuk zoom</p>
+    </section>
+
+    <section class="controls">
+      <label class="btn btn-primary" for="fileInput">📷 Pilih Foto</label>
+      <input type="file" id="fileInput" accept="image/*" hidden>
+
+      <div class="control-group">
+        <label for="zoom">Zoom</label>
+        <input type="range" id="zoom" min="1" max="4" step="0.01" value="1" disabled>
+      </div>
+
+      <div class="control-group">
+        <label for="rotate">Putar</label>
+        <div class="row">
+          <button class="btn" id="rotLeft" disabled>⟲ 90°</button>
+          <button class="btn" id="rotRight" disabled>⟳ 90°</button>
+          <button class="btn" id="reset" disabled>Reset</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="format">Format unduhan</label>
+        <select id="format">
+          <option value="png">PNG (kualitas terbaik)</option>
+          <option value="jpeg">JPG (ukuran lebih kecil)</option>
+        </select>
+      </div>
+
+      <button class="btn btn-download" id="download" disabled>⬇️ Download</button>
+    </section>
+  </main>
+
+  <footer>Foto diproses di browser kamu, tidak diunggah ke server mana pun.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
