@@ -7,7 +7,7 @@ Semua proses berjalan di browser (tidak ada server / database).
 - Unggah foto (tombol atau seret file ke preview)
 - Foto otomatis pas di kotak frame
 - Geser foto, zoom (slider, scroll mouse, atau pinch di HP), putar 90°
-- Download sebagai PNG atau JPG dengan resolusi asli frame (1749 × 2481 px)
+- Download sebagai PNG atau JPG dengan resolusi asli frame (1126 × 1600 px)
 - Tema gelap dengan latar marmer, responsif (desktop & HP), branding **ennCreative Tools**
 
 ## Struktur
