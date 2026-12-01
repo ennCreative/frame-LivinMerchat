@@ -8,6 +8,7 @@ Semua proses berjalan di browser (tidak ada server / database).
 - Foto otomatis pas di kotak frame
 - Geser foto, zoom (slider, scroll mouse, atau pinch di HP), putar 90°
 - Download sebagai PNG atau JPG dengan resolusi asli frame (1749 × 2481 px)
+- Tema gelap dengan latar marmer, responsif (desktop & HP), branding **ennCreative Tools**
 
 ## Struktur
 ```
@@ -15,6 +16,7 @@ index.html   halaman utama
 style.css    tampilan
 script.js    logika (upload, atur posisi, download)
 frame.jpg    gambar frame
+bg.jpg       gambar latar belakang
 ```
 
 ## Pasang di GitHub Pages

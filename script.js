@@ -2,7 +2,7 @@
 // Ganti FRAME_SRC jika frame diganti. BOX = area kotak foto (dalam piksel gambar frame).
 const FRAME_SRC = 'frame.jpg';
 const BOX = { x: 157, y: 394, w: 1436, h: 2028 };
-const DOWNLOAD_NAME = 'foto-frame';
+const DOWNLOAD_NAME = 'enncreative-frame';
 // ============================
 
 const canvas = document.getElementById('canvas');
@@ -14,7 +14,24 @@ const rotLeft = document.getElementById('rotLeft');
 const rotRight = document.getElementById('rotRight');
 const resetBtn = document.getElementById('reset');
 const downloadBtn = document.getElementById('download');
-const formatEl = document.getElementById('format');
+const zoomValue = document.getElementById('zoomValue');
+const fileLabel = document.getElementById('fileLabel');
+const toastEl = document.getElementById('toast');
+document.getElementById('year').textContent = new Date().getFullYear();
+
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+
+function updateZoomUI() {
+  const pct = (state.zoom - 1) / 3 * 100;
+  zoomEl.style.setProperty('--fill', pct + '%');
+  zoomValue.textContent = Math.round(state.zoom * 100) + '%';
+}
 const emptyHint = document.getElementById('emptyHint');
 
 const frame = new Image();
@@ -80,11 +97,12 @@ function setEnabled(on) {
 function resetState() {
   state.dx = 0; state.dy = 0; state.zoom = 1; state.rot = 0;
   zoomEl.value = 1;
+  updateZoomUI();
 }
 
 function loadFile(file) {
   if (!file || !file.type.startsWith('image/')) {
-    alert('File harus berupa gambar (JPG, PNG, dll).');
+    toast('File harus berupa gambar (JPG, PNG, dll).');
     return;
   }
   const url = URL.createObjectURL(file);
@@ -93,9 +111,11 @@ function loadFile(file) {
     photo = img;
     resetState();
     setEnabled(true);
+    fileLabel.textContent = 'Ganti Foto';
     draw();
+    toast('Foto dimuat. Geser untuk atur posisi.');
   };
-  img.onerror = () => alert('Gambar tidak bisa dibuka. Coba file lain.');
+  img.onerror = () => toast('Gambar tidak bisa dibuka. Coba file lain.');
   img.src = url;
 }
 
@@ -117,6 +137,7 @@ wrap.addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
 function setZoom(z) {
   state.zoom = Math.min(4, Math.max(1, z));
   zoomEl.value = state.zoom;
+  updateZoomUI();
   clamp(); draw();
 }
 zoomEl.addEventListener('input', () => setZoom(parseFloat(zoomEl.value)));
@@ -178,7 +199,7 @@ canvas.addEventListener('pointercancel', endPointer);
 
 // Download
 downloadBtn.addEventListener('click', () => {
-  const fmt = formatEl.value;
+  const fmt = document.querySelector('input[name="format"]:checked').value;
   const mime = fmt === 'png' ? 'image/png' : 'image/jpeg';
   canvas.toBlob(blob => {
     const a = document.createElement('a');
@@ -188,5 +209,6 @@ downloadBtn.addEventListener('click', () => {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('Gambar berhasil diunduh.');
   }, mime, 0.95);
 });

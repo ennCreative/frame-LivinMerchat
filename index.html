@@ -3,58 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frame Foto QRIS</title>
+<title>Frame Foto QRIS · ennCreative Tools</title>
+<meta name="description" content="Masukkan foto ke frame QRIS dan unduh hasilnya langsung di browser. Oleh ennCreative Tools.">
+<meta name="theme-color" content="#0b0a09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Frame Foto QRIS</h1>
-    <p>Unggah foto, atur posisinya di dalam frame, lalu unduh hasilnya.</p>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ennCreative Tools">
+      <span class="brand-mark">eC</span>
+      <span class="brand-text">
+        <span class="brand-name">ennCreative</span>
+        <span class="brand-sub">Creative Tools</span>
+      </span>
+    </a>
+    <span class="pill">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      Foto diproses di perangkat Anda
+    </span>
   </header>
 
-  <main>
-    <section class="preview">
-      <div class="canvas-wrap" id="canvasWrap">
-        <canvas id="canvas"></canvas>
-        <div class="empty-hint" id="emptyHint">
-          <span>Belum ada foto</span>
-          <small>Tekan "Pilih Foto" atau seret foto ke sini</small>
-        </div>
-      </div>
-      <p class="tip">Geser foto untuk memindahkan · Scroll / cubit (pinch) untuk zoom</p>
+  <main class="container">
+    <section class="hero">
+      <h1>Pasang foto ke frame QRIS<br>langsung di browser</h1>
+      <p>Unggah foto, geser dan zoom sampai pas di dalam frame, lalu unduh dalam resolusi penuh. Tanpa instalasi dan tanpa akun.</p>
     </section>
 
-    <section class="controls">
-      <label class="btn btn-primary" for="fileInput">📷 Pilih Foto</label>
-      <input type="file" id="fileInput" accept="image/*" hidden>
-
-      <div class="control-group">
-        <label for="zoom">Zoom</label>
-        <input type="range" id="zoom" min="1" max="4" step="0.01" value="1" disabled>
-      </div>
-
-      <div class="control-group">
-        <label for="rotate">Putar</label>
-        <div class="row">
-          <button class="btn" id="rotLeft" disabled>⟲ 90°</button>
-          <button class="btn" id="rotRight" disabled>⟳ 90°</button>
-          <button class="btn" id="reset" disabled>Reset</button>
+    <section class="workspace">
+      <div class="stage">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="canvas"></canvas>
+          <div class="empty-hint" id="emptyHint">
+            <svg viewBox="0 0 48 56" width="46" height="54" aria-hidden="true">
+              <path d="M6 2h26l14 14v34a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="rgba(255,255,255,.08)" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+              <path d="M32 2v14h14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+              <rect x="10" y="20" width="22" height="9" rx="2" fill="#F4A06B"/>
+              <text x="21" y="27.2" text-anchor="middle" font-size="7" font-weight="700" font-family="Inter, sans-serif" fill="#1a120c">FOTO</text>
+              <path d="M24 46V34m0 0l-5 5m5-5l5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <strong>Unggah foto</strong>
+            <span>Seret dan lepas foto ke sini, atau</span>
+            <label class="btn btn-accent btn-sm" for="fileInput">Pilih foto</label>
+          </div>
         </div>
+        <p class="tip">Seret untuk menggeser · Scroll atau cubit untuk zoom</p>
       </div>
 
-      <div class="control-group">
-        <label for="format">Format unduhan</label>
-        <select id="format">
-          <option value="png">PNG (kualitas terbaik)</option>
-          <option value="jpeg">JPG (ukuran lebih kecil)</option>
-        </select>
-      </div>
+      <aside class="panel">
+        <div class="panel-head">
+          <h2>Pengaturan</h2>
+          <span class="badge">1749 × 2481 px</span>
+        </div>
 
-      <button class="btn btn-download" id="download" disabled>⬇️ Download</button>
+        <label class="btn btn-outline" for="fileInput">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="fileLabel">Pilih Foto</span>
+        </label>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+
+        <div class="field">
+          <div class="field-head">
+            <label for="zoom">Zoom</label>
+            <output id="zoomValue">100%</output>
+          </div>
+          <input type="range" id="zoom" min="1" max="4" step="0.01" value="1" disabled>
+        </div>
+
+        <div class="field">
+          <label>Putar &amp; reset</label>
+          <div class="btn-row">
+            <button class="btn" id="rotLeft" disabled title="Putar kiri 90°">⟲ Kiri</button>
+            <button class="btn" id="rotRight" disabled title="Putar kanan 90°">⟳ Kanan</button>
+            <button class="btn" id="reset" disabled title="Kembalikan posisi awal">Reset</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Format unduhan</label>
+          <div class="segmented" role="radiogroup">
+            <input type="radio" name="format" id="fmtPng" value="png" checked>
+            <label for="fmtPng">PNG<small>Kualitas terbaik</small></label>
+            <input type="radio" name="format" id="fmtJpg" value="jpeg">
+            <label for="fmtJpg">JPG<small>Ukuran kecil</small></label>
+          </div>
+        </div>
+
+        <button class="btn btn-accent btn-download" id="download" disabled>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Download
+        </button>
+      </aside>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <div><h3>Unggah foto</h3><p>Pilih atau seret foto dari galeri, langsung masuk ke frame.</p></div>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+        <div><h3>Atur posisi</h3><p>Geser, zoom, dan putar foto sampai pas di dalam kotak.</p></div>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+        <div><h3>Frame siap pakai</h3><p>Frame QRIS sudah disiapkan, tidak perlu desain ulang.</p></div>
+      </div>
+      <div class="feature">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16"/></svg>
+        <div><h3>Download HD</h3><p>Simpan sebagai PNG atau JPG dalam resolusi penuh.</p></div>
+      </div>
     </section>
   </main>
 
-  <footer>Foto diproses di browser kamu, tidak diunggah ke server mana pun.</footer>
+  <footer class="footer">
+    <span>© <span id="year"></span> ennCreative</span>
+    <span>Creative Tools · Semua pemrosesan dilakukan di browser, foto tidak dikirim ke server.</span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
